@@ -1,0 +1,11 @@
+.exActions,.exViews,.exFilters,.examCard .row,.exBars span{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.exActions button,.exViews button,.examJump{border:1px solid #42404f;background:#252531;padding:8px 13px;border-radius:9px;font-weight:550}
+.exActions .ctGold{background:#e5c07b;color:#211b12}.exViews{margin:18px 0}.exViews [aria-pressed=true]{background:#332a45;border-color:#a78bfa}.exViews small{color:#e4d9fa}
+.examCards,.exForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.exForm{margin:15px 0}.exForm h3,.exForm fieldset,.exForm .wide{grid-column:1/-1}
+.ex label{font-size:12px;color:#d0cbd9}.ex input,.ex select,.ex textarea{display:block;width:100%;margin-top:6px;background:#1b1c25;border:1px solid #444250;border-radius:8px;padding:9px;color:inherit;font:inherit}
+.ex fieldset{border:1px solid #383745;border-radius:10px;padding:12px}.ex legend{color:#cfbaff}.portionPicker{max-height:150px;overflow:auto;margin-top:8px}.portionPicker label{display:flex;align-items:center;gap:9px;padding:5px}.portionPicker input{width:auto;margin:0;accent-color:#a78bfa}.portionPicker small{margin-left:auto}
+.examCard.stage0{border-top:2px solid #a78bfa}.examCard.stage1{border-top:2px solid #e5c07b}.examCard.stage2{border-top:2px solid #5dd6bc}.examCard .row b{color:#cfb5fa;font-size:12px}.stage2 .row b{color:#5dd6bc}
+.examCard h3{font-size:21px;overflow-wrap:anywhere;margin:13px 0}.exBars span{justify-content:space-between;font-size:12px}.exBars>div{margin:12px 0}.exBars .track{margin-top:6px}
+.examCard details{margin:16px 0;color:#ccc6d7}.examCard summary{cursor:pointer}.examCard p,.examCard details p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}.exFilters{margin:15px 0}.trend{margin-bottom:15px}.trend svg{display:block;width:100%;max-height:165px;margin:10px 0}
+.examJump{margin:5px 5px 5px 0;color:#e5c07b}
+@media(max-width:1080px){.examCards{grid-template-columns:1fr}}

@@ -1,0 +1,11 @@
+export type Period={start:string,from:string,frequency:string,weekdays:number[]}
+export type HabitData={periods:Period[],checks:string[],archived:string|null}
+export type TaskData={priority:string,completedOn:string|null,createdOn?:string,history?:{date:string,deadline:string,done:boolean}[]}
+export function overdueAtEnd(row:RoutineRow,end:string,today:string):boolean
+export type RoutineRow={id:string,title:string,date:string,done:number,notes?:string,routine?:HabitData|TaskData}
+export function habitData(r:RoutineRow):HabitData
+export function scheduled(m:HabitData,date:string):boolean
+export function streaks(m:HabitData,today:string):{current:number,longest:number}
+export function consistency(m:HabitData,dates:string[],today:string):{scheduled:number,completed:number}
+export function taskStats(rows:RoutineRow[],from:string,to:string):{due:number,completed:number}
+export function shift(date:string,days:number):string

@@ -1,0 +1,80 @@
+﻿import assert from 'node:assert/strict'
+import {once} from 'node:events'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {chromium} from 'playwright-core'
+import {serve} from './server.mjs'
+import {day} from './store.mjs'
+const dir=mkdtempSync(join(tmpdir(),'ascend-exams-'))
+const server=serve(dir,0)
+await once(server,'listening')
+const origin='http://127.0.0.1:'+server.address().port
+const state=async()=>(await fetch(origin+'/api/state')).json()
+const post=(action,data)=>fetch(origin+'/api/'+action,{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(data)})
+const browser=await chromium.launch({channel:'msedge',headless:true})
+try{
+ const page=await browser.newPage({viewport:{width:1440,height:950}})
+ page.setDefaultTimeout(8000)
+ const button=name=>page.getByRole('button',{name,exact:true})
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ await page.goto(origin)
+ await button('JEE Command Center').click()
+ await button('Exams & Mock Tests').click()
+ await button('Categories').click()
+ await page.getByLabel('Category name').fill('Weekly mock')
+ await button('Save category').click()
+ await page.getByRole('option',{name:'Weekly mock'}).waitFor({state:'attached'})
+ await button('Schedule exam').click()
+ await page.getByLabel('Exam name').fill('Synthetic mechanics exam')
+ await page.getByLabel('Exam date').fill(day(2))
+ await page.locator('.exForm select').selectOption({label:'Weekly mock'})
+ await page.getByLabel('Find portion chapters').fill('Kinematics')
+ await page.getByRole('checkbox',{name:/Kinematics/}).check()
+ await page.getByLabel('Additional portion details').fill('Practice portion')
+ await button('Save exam').click()
+ await page.getByText('2d to go').waitFor()
+ const first=(await state()).exams[0]
+ const payload={marks:{Physics:{obtained:-2,maximum:20},Mathematics:{obtained:12,maximum:20}},reflection:'Check signs on the final step.'}
+ assert.equal((await post('exam-result',{id:first.id,result:payload})).status,400)
+ await button('Calendar').click()
+ await button('Open planner '+first.date).click()
+ await page.locator('.allDay button').filter({hasText:first.name}).click()
+ await page.getByLabel('Exam date').fill(day())
+ await button('Save exam').click()
+ await page.getByText('Result due').waitFor()
+ await button('Dashboard').click()
+ await page.getByRole('button',{name:/Enter results · 1 pending/}).click()
+ await button('Enter result').click()
+ await page.getByLabel('Physics obtained').fill('-2')
+ await page.getByLabel('Physics maximum').fill('20')
+ await page.getByLabel('Mathematics obtained').fill('12')
+ await page.getByLabel('Mathematics maximum').fill('20')
+ await page.getByLabel('Exam reflection').fill(payload.reflection)
+ await button('Save result').click()
+ await page.getByText('10 / 40 marks').waitFor()
+ assert.equal(await page.locator('.stage2 .row b').innerText(),'25%')
+ const completed=await state()
+ assert.equal(completed.exams.length,1)
+ assert.equal(completed.exams[0].id,first.id)
+ assert.deepEqual(completed.exams[0].result,payload)
+ await page.getByLabel('Filter category').selectOption('school')
+ assert.equal(await page.locator('.examCard').count(),0)
+ await page.getByLabel('Filter category').selectOption('')
+ await page.getByLabel('Through').fill(day(-1))
+ assert.equal(await page.locator('.examCard').count(),0)
+ await page.getByLabel('Through').fill('')
+ await page.screenshot({path:'exam-preview.png',fullPage:true})
+ assert.equal((await post('category-delete',{id:first.category})).status,400)
+ assert.equal((await post('category-save',{id:first.category,name:'Weekly assessment'})).status,200)
+ assert.equal((await post('exam-result',{id:first.id,result:{...payload,marks:{Physics:{obtained:30,maximum:20}}}})).status,400)
+ assert.equal((await post('chapter-delete',{id:first.portion[0]})).status,200)
+ assert.deepEqual((await state()).exams[0].portion,[])
+ assert.equal((await post('restore',{...completed,confirm:'RESTORE'})).status,200)
+ assert.equal((await post('import',completed)).status,200)
+ assert.deepEqual(await state(),completed)
+ assert.deepEqual(errors,[])
+ console.log('PASS scheduled exam, calendar, same-day reminder, completed result, negative marks, percentages, filtering, category management, chapter links and recovery')
+}finally{await browser.close();await new Promise(resolve=>server.close(resolve));rmSync(dir,{recursive:true,force:true})}
+

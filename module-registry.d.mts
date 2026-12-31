@@ -1,0 +1,10 @@
+export type Module={id:string,name:string,group:string,required?:boolean,sources?:string[]}
+export function eventModule(source:string):string|undefined
+export type Card={id:string,module:string,title:string,link:string}
+export type Appearance={primary:string,secondary:string,density:'comfortable'|'compact',motion:boolean,artwork:boolean}
+export type Preferences=Appearance&{order:string[],cardOrder:string[],hidden:string[],hiddenCards:string[],names:Record<string,string>,landing:string,collapsed:boolean,greeting:string}
+export const registry:Module[],cards:Card[],appearance:Appearance
+export function defaults():Preferences
+export function preferences(input?:unknown,strict?:boolean):Preferences
+export function landingPage(p:Preferences):string
+export function readable(hex:string):string

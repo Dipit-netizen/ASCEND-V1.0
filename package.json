@@ -1,0 +1,24 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build --outDir dist/current",
+    "start": "node server.mjs",
+    "desktop": "node desktop.mjs start",
+    "desktop:install": "cscript.exe //nologo ASCEND.vbs /install",
+    "desktop:stop": "node desktop.mjs stop",
+    "verify": "node verify-production.mjs",
+    "test": "node all-tests.mjs"
+  },
+  "dependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "lucide-react": "^1.96.0",
+    "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

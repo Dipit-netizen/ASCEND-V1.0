@@ -1,0 +1,8 @@
+.bkStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bkStats>div,.bkTable{background:linear-gradient(120deg,#21202d,#171922);border:1px solid #393946;border-radius:12px}
+.bkStats>div{display:flex;align-items:center;gap:14px;padding:15px;color:#a78bfa}.bkStats>div:nth-child(2),.bkStats>div:nth-child(3){color:#e5c07b}.bkStats>div:last-child{color:#5dd6bc}
+.bkStats span{color:#c6c2d1;font-size:12px}.bkStats strong{display:block;color:#f2edf8;font-size:24px}
+.bkFilters{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin:18px 0}.bkFilters label{font-size:12px;color:#c5bece}.bkFilters label:first-child{flex:1;min-width:155px}
+.bkFilters select,.bkFilters label>span,.bk dialog select,.bk dialog input{background:#22232e;border:1px solid #454350;border-radius:8px;color:#f3eff7;padding:8px}.bkFilters select,.bkFilters label>span{margin-top:5px;display:flex;gap:8px;align-items:center}
+.bkFilters input{width:100%;min-width:0;background:transparent;border:0;color:inherit}.bkTable{margin:16px 0;overflow:hidden}.bkTable h3,.bkTable>p{padding:16px}.bkTable small{color:#bcb6c8}.bkTable .ctTable{border:0;border-radius:0}
+.bkTable tr{cursor:auto}.bkTable td button{padding:6px;color:#c9c1da}.priorityHigh{background:#463827;color:#f2d196}.priorityMedium{background:#362d4a;color:#cab4ff}.priorityLow{background:#243730;color:#a0d8c4}.bkTable .deadline{display:block;color:#edc881;font-size:11px}

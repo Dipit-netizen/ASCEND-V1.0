@@ -1,0 +1,4 @@
+.rv .rvStats>div:first-child,.rvDuetoday{color:#e5c07b}.rv .rvStats>div:nth-child(2),.rvUpcoming{color:#c3a8ff}.rv .rvStats>div:nth-child(3),.rvOverdue{color:#e59d9e}.rvCompleted{color:#5dd6bc}
+.rvUpcoming{background:#352c47}.rvOverdue{background:#422e35}.rvDuetoday{background:#433827}.rvCompleted{background:#243c36}
+.rv .bkFilters input,.rv dialog textarea{display:block;background:#22232e;border:1px solid #454350;border-radius:8px;padding:8px;color:inherit;font:inherit;width:100%;margin-top:5px}
+.rv td small{display:block;margin-top:3px}.rv details p{white-space:pre-wrap;max-width:32ch;overflow-wrap:anywhere}.rv summary{cursor:pointer;color:#b4aac3;font-size:12px}.rv dialog{max-height:88vh;overflow:auto}.rv dialog label{margin:10px 0}

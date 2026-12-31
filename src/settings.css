@@ -1,0 +1,15 @@
+.workspaceSettings{max-width:1060px;display:grid;gap:16px}
+.workspaceSettings nav,.settingActions,.formatChoices{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.workspaceSettings nav a,.filePick{color:#ccbaff;padding:8px 12px;background:#242332;border:1px solid #414050;border-radius:8px;text-decoration:none;cursor:pointer}
+.workspaceSettings .panel{margin:0;scroll-margin:20px}
+.workspaceSettings fieldset{padding:0;border:0;margin:12px 0}
+.workspaceSettings select,.workspaceSettings dialog input{background:#22232d;color:#efeef6;border:1px solid #494654;border-radius:8px;padding:8px}
+.formatChoices label{display:grid;gap:6px}
+.settingSwitch{display:flex;align-items:center;justify-content:space-between;max-width:540px;padding:9px 0;border-bottom:1px solid #34323e}
+.settingSwitch input{accent-color:#b49bff;width:20px;height:20px}
+.filePick input{max-width:190px;margin-left:8px}
+.workspaceSettings code,.workspaceSettings pre{overflow-wrap:anywhere;white-space:pre-wrap}
+.workspaceSettings h2 svg{height:30px;vertical-align:middle}.workspaceSettings dialog{max-width:460px}
+.settingActions{margin:12px 0}
+.reminders{position:relative;margin-left:auto;margin-right:16px}.reminders summary{color:#e5c07b;cursor:pointer}
+.reminders section{position:absolute;z-index:8;right:0;width:min(360px,80vw);max-height:52vh;overflow:auto;background:#20202b;padding:14px;border-radius:10px;box-shadow:0 8px 26px #0009}.reminders li{margin:6px 0}
